@@ -1,0 +1,5 @@
+# Candidate RPM-based OS image for Arnica OS-package classification testing.
+FROM almalinux:8
+LABEL purpose="arnica-os-package-classification-test"
+RUN dnf install -y bash curl openssl tar gzip findutils && dnf clean all
+CMD ["/bin/bash", "-lc", "cat /etc/os-release; rpm -qa | sort"]

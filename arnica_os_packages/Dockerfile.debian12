@@ -1,0 +1,5 @@
+# Candidate DPKG-based OS image for Arnica OS-package classification testing.
+FROM debian:12
+LABEL purpose="arnica-os-package-classification-test"
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends bash curl openssl tar gzip findutils && rm -rf /var/lib/apt/lists/*
+CMD ["/bin/bash", "-lc", "cat /etc/os-release; dpkg-query -W"]
